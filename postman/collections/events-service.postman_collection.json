@@ -5672,46 +5672,42 @@
                     {
                       "listen": "test",
                       "script": {
-                        "exec": [
-                          "function use(fnName) {\r",
-                          "    const raw = pm.globals.get(fnName);\r",
-                          "    if (!raw) throw new Error(`Função não encontrada: ${fnName}`);\r",
-                          "    return eval(`(${raw})`);\r",
-                          "}\r",
-                          "\r",
-                          "const deleteEventRequest = use('deleteEventRequest');\r",
-                          "\r",
-                          "pm.test(\"Status code deve ser 201\", function () {\r",
-                          "    pm.response.to.have.status(201);\r",
-                          "});\r",
-                          "\r",
-                          "pm.test(\"Resposta deve conter o campo 'eventId'\", function () {\r",
-                          "    pm.expect(pm.response.json().eventId).to.not.be.null;\r",
-                          "});\r",
-                          "\r",
-                          "deleteEventRequest(pm.environment.get(\"adminToken\"), pm.response.json().eventId)"
-                        ],
                         "type": "text/javascript",
-                        "packages": {},
-                        "requests": {}
+                        "exec": [
+                          "function use(fnName) {",
+                          "    const raw = pm.collectionVariables.get(fnName);",
+                          "    if (!raw) throw new Error(`Função não encontrada: ${fnName}`);",
+                          "    return eval(`(${raw})`);",
+                          "}",
+                          "",
+                          "const deleteEventRequest = use('deleteEventRequest');",
+                          "",
+                          "pm.test(\"Status code deve ser 201\", function () {",
+                          "    pm.response.to.have.status(201);",
+                          "});",
+                          "",
+                          "pm.test(\"Resposta deve conter o campo 'eventId'\", function () {",
+                          "    pm.expect(pm.response.json().eventId).to.not.be.null;",
+                          "});",
+                          "",
+                          "deleteEventRequest(pm.environment.get(\"adminToken\"), pm.response.json().eventId)"
+                        ]
                       }
                     },
                     {
                       "listen": "prerequest",
                       "script": {
-                        "exec": [
-                          "// Obtém o timestamp atual (milissegundos desde 1970)\r",
-                          "let startTimestamp = new Date().getTime() + 172800000; // 2 dias no futuro\r",
-                          "let endTimestamp = startTimestamp + 14400000; // 4 horas depois\r",
-                          "\r",
-                          "// Converte para formato ISO\r",
-                          "pm.environment.set(\"startDateTime\", new Date(startTimestamp).toISOString());\r",
-                          "pm.environment.set(\"endDateTime\", new Date(endTimestamp).toISOString());\r",
-                          ""
-                        ],
                         "type": "text/javascript",
-                        "packages": {},
-                        "requests": {}
+                        "exec": [
+                          "// Obtém o timestamp atual (milissegundos desde 1970)",
+                          "let startTimestamp = new Date().getTime() + 172800000; // 2 dias no futuro",
+                          "let endTimestamp = startTimestamp + 14400000; // 4 horas depois",
+                          "",
+                          "// Converte para formato ISO",
+                          "pm.environment.set(\"startDateTime\", new Date(startTimestamp).toISOString());",
+                          "pm.environment.set(\"endDateTime\", new Date(endTimestamp).toISOString());",
+                          ""
+                        ]
                       }
                     }
                   ],
@@ -5731,6 +5727,10 @@
                       {
                         "key": "X-Mock-Auth-Scenario",
                         "value": "SUCCESS_VALIDATE_TOKEN_ADMIN"
+                      },
+                      {
+                        "key": "x-mock-mapbox-scenario",
+                        "value": "SUCCESS_MAPBOX"
                       }
                     ],
                     "body": {
@@ -6263,7 +6263,7 @@
                       },
                       {
                         "key": "x-mock-mapbox-scenario",
-                        "value": "MAPBOX_GEOCODING_ERROR"
+                        "value": "SUCCESS_MAPBOX"
                       }
                     ],
                     "body": {
@@ -6422,7 +6422,7 @@
                       },
                       {
                         "key": "x-mock-mapbox-scenario",
-                        "value": "MAPBOX_GEOCODING_ERROR"
+                        "value": "SUCCESS_MAPBOX"
                       }
                     ],
                     "body": {
@@ -8919,7 +8919,7 @@
                       },
                       {
                         "key": "x-mock-mapbox-scenario",
-                        "value": "MAPBOX_GEOCODING_ERROR"
+                        "value": "SUCCESS_MAPBOX"
                       }
                     ],
                     "body": {
@@ -9119,7 +9119,7 @@
                       },
                       {
                         "key": "x-mock-mapbox-scenario",
-                        "value": "MAPBOX_GEOCODING_ERROR"
+                        "value": "SUCCESS_MAPBOX"
                       }
                     ],
                     "body": {
@@ -9198,7 +9198,7 @@
                       },
                       {
                         "key": "x-mock-mapbox-scenario",
-                        "value": "MAPBOX_GEOCODING_ERROR"
+                        "value": "SUCCESS_MAPBOX"
                       }
                     ],
                     "body": {
@@ -10175,7 +10175,7 @@
                       },
                       {
                         "key": "x-mock-mapbox-scenario",
-                        "value": "MAPBOX_GEOCODING_ERROR"
+                        "value": "SUCCESS_MAPBOX"
                       }
                     ],
                     "body": {
