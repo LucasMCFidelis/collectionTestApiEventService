@@ -6215,36 +6215,32 @@
                     {
                       "listen": "test",
                       "script": {
-                        "exec": [
-                          "pm.test(\"Status code deve ser 201\", function () {\r",
-                          "    pm.response.to.have.status(201);\r",
-                          "});\r",
-                          "\r",
-                          "pm.test(\"Resposta deve conter o campo 'eventId'\", function () {\r",
-                          "    pm.expect(pm.response.json().eventId).to.not.be.null;\r",
-                          "});"
-                        ],
                         "type": "text/javascript",
-                        "packages": {},
-                        "requests": {}
+                        "exec": [
+                          "pm.test(\"Status code deve ser 201\", function () {",
+                          "    pm.response.to.have.status(201);",
+                          "});",
+                          "",
+                          "pm.test(\"Resposta deve conter o campo 'eventId'\", function () {",
+                          "    pm.expect(pm.response.json().eventId).to.not.be.null;",
+                          "});"
+                        ]
                       }
                     },
                     {
                       "listen": "prerequest",
                       "script": {
-                        "exec": [
-                          "// Obtém o timestamp atual (milissegundos desde 1970)\r",
-                          "let startTimestamp = new Date().getTime() + 172800000; // 2 dias no futuro\r",
-                          "let endTimestamp = startTimestamp + 14400000; // 4 horas depois\r",
-                          "\r",
-                          "// Converte para formato ISO\r",
-                          "pm.environment.set(\"startDateTime\", new Date(startTimestamp).toISOString());\r",
-                          "pm.environment.set(\"endDateTime\", new Date(endTimestamp).toISOString());\r",
-                          ""
-                        ],
                         "type": "text/javascript",
-                        "packages": {},
-                        "requests": {}
+                        "exec": [
+                          "// Obtém o timestamp atual (milissegundos desde 1970)",
+                          "let startTimestamp = new Date().getTime() + 172800000; // 2 dias no futuro",
+                          "let endTimestamp = startTimestamp + 14400000; // 4 horas depois",
+                          "",
+                          "// Converte para formato ISO",
+                          "pm.environment.set(\"startDateTime\", new Date(startTimestamp).toISOString());",
+                          "pm.environment.set(\"endDateTime\", new Date(endTimestamp).toISOString());",
+                          ""
+                        ]
                       }
                     }
                   ],
@@ -6264,6 +6260,10 @@
                       {
                         "key": "X-Mock-Auth-Scenario",
                         "value": "SUCCESS_VALIDATE_TOKEN_ADMIN"
+                      },
+                      {
+                        "key": "x-mock-mapbox-scenario",
+                        "value": "MAPBOX_GEOCODING_ERROR"
                       }
                     ],
                     "body": {
@@ -6373,37 +6373,33 @@
                     {
                       "listen": "test",
                       "script": {
-                        "exec": [
-                          "pm.test(\"Status code deve ser 201\", function () {\r",
-                          "    pm.response.to.have.status(201);\r",
-                          "});\r",
-                          "\r",
-                          "pm.test(\"Resposta deve conter o campo 'eventId'\", function () {\r",
-                          "    pm.expect(pm.response.json().eventId).to.not.be.null;\r",
-                          "});\r",
-                          ""
-                        ],
                         "type": "text/javascript",
-                        "packages": {},
-                        "requests": {}
+                        "exec": [
+                          "pm.test(\"Status code deve ser 201\", function () {",
+                          "    pm.response.to.have.status(201);",
+                          "});",
+                          "",
+                          "pm.test(\"Resposta deve conter o campo 'eventId'\", function () {",
+                          "    pm.expect(pm.response.json().eventId).to.not.be.null;",
+                          "});",
+                          ""
+                        ]
                       }
                     },
                     {
                       "listen": "prerequest",
                       "script": {
-                        "exec": [
-                          "// Obtém o timestamp atual (milissegundos desde 1970)\r",
-                          "let startTimestamp = new Date().getTime() + 172800000; // 2 dias no futuro\r",
-                          "let endTimestamp = startTimestamp + 14400000; // 4 horas depois\r",
-                          "\r",
-                          "// Converte para formato ISO\r",
-                          "pm.environment.set(\"startDateTime\", new Date(startTimestamp).toISOString());\r",
-                          "pm.environment.set(\"endDateTime\", new Date(endTimestamp).toISOString());\r",
-                          ""
-                        ],
                         "type": "text/javascript",
-                        "packages": {},
-                        "requests": {}
+                        "exec": [
+                          "// Obtém o timestamp atual (milissegundos desde 1970)",
+                          "let startTimestamp = new Date().getTime() + 172800000; // 2 dias no futuro",
+                          "let endTimestamp = startTimestamp + 14400000; // 4 horas depois",
+                          "",
+                          "// Converte para formato ISO",
+                          "pm.environment.set(\"startDateTime\", new Date(startTimestamp).toISOString());",
+                          "pm.environment.set(\"endDateTime\", new Date(endTimestamp).toISOString());",
+                          ""
+                        ]
                       }
                     }
                   ],
@@ -6423,6 +6419,10 @@
                       {
                         "key": "X-Mock-Auth-Scenario",
                         "value": "SUCCESS_VALIDATE_TOKEN_ADMIN"
+                      },
+                      {
+                        "key": "x-mock-mapbox-scenario",
+                        "value": "MAPBOX_GEOCODING_ERROR"
                       }
                     ],
                     "body": {
@@ -8843,64 +8843,60 @@
                     {
                       "listen": "test",
                       "script": {
-                        "exec": [
-                          "pm.test(\"Status code deve ser 201\", function () {\r",
-                          "    pm.response.to.have.status(201);\r",
-                          "});\r",
-                          "\r",
-                          "pm.test(\"Resposta deve conter o campo 'eventId'\", function () {\r",
-                          "    pm.expect(pm.response.json().eventId).to.not.be.null;\r",
-                          "});\r",
-                          ""
-                        ],
                         "type": "text/javascript",
-                        "packages": {},
-                        "requests": {}
+                        "exec": [
+                          "pm.test(\"Status code deve ser 201\", function () {",
+                          "    pm.response.to.have.status(201);",
+                          "});",
+                          "",
+                          "pm.test(\"Resposta deve conter o campo 'eventId'\", function () {",
+                          "    pm.expect(pm.response.json().eventId).to.not.be.null;",
+                          "});",
+                          ""
+                        ]
                       }
                     },
                     {
                       "listen": "prerequest",
                       "script": {
-                        "exec": [
-                          "// Gera uma hora aleatória entre 0 e 23\r",
-                          "const hour = Math.floor(Math.random() * 24);\r",
-                          "\r",
-                          "// Gera um minuto aleatório entre 0 e 59\r",
-                          "const minute = Math.floor(Math.random() * 60);\r",
-                          "\r",
-                          "// Formata a hora e o minuto para garantir que sempre tenham dois dígitos\r",
-                          "const formattedHour = hour.toString().padStart(2, '0');\r",
-                          "const formattedMinute = minute.toString().padStart(2, '0');\r",
-                          "\r",
-                          "// Combina hora e minuto em um horário\r",
-                          "const randomTime = `${formattedHour}:${formattedMinute}`;\r",
-                          "\r",
-                          "// Armazena o horário em uma variável de ambiente\r",
-                          "pm.environment.set(\"randomStartTime\", randomTime);\r",
-                          "\r",
-                          "// Função para gerar uma data aleatória entre duas datas\r",
-                          "function randomDate(start, end) {\r",
-                          "    const date = new Date(start.getTime() + Math.random() * (end.getTime() - start.getTime()));\r",
-                          "    const day = date.getDate().toString().padStart(2, '0'); // Formata o dia com dois dígitos\r",
-                          "    const month = (date.getMonth() + 1).toString().padStart(2, '0'); // Formata o mês com dois dígitos\r",
-                          "    const year = date.getFullYear(); // Obtém o ano com quatro dígitos\r",
-                          "    return `${day}/${month}/${year}`; // Retorna a data formatada\r",
-                          "}\r",
-                          "\r",
-                          "// Define as datas de início e fim do intervalo\r",
-                          "const startDate = new Date('2024-01-01');\r",
-                          "const endDate = new Date('2024-12-31');\r",
-                          "\r",
-                          "// Gera uma data aleatória dentro do intervalo definido\r",
-                          "const generatedDate = randomDate(startDate, endDate);\r",
-                          "\r",
-                          "// Armazena a data gerada em uma variável de ambiente chamada `randomDate`\r",
-                          "pm.environment.set(\"randomDate\", generatedDate);\r",
-                          ""
-                        ],
                         "type": "text/javascript",
-                        "packages": {},
-                        "requests": {}
+                        "exec": [
+                          "// Gera uma hora aleatória entre 0 e 23",
+                          "const hour = Math.floor(Math.random() * 24);",
+                          "",
+                          "// Gera um minuto aleatório entre 0 e 59",
+                          "const minute = Math.floor(Math.random() * 60);",
+                          "",
+                          "// Formata a hora e o minuto para garantir que sempre tenham dois dígitos",
+                          "const formattedHour = hour.toString().padStart(2, '0');",
+                          "const formattedMinute = minute.toString().padStart(2, '0');",
+                          "",
+                          "// Combina hora e minuto em um horário",
+                          "const randomTime = `${formattedHour}:${formattedMinute}`;",
+                          "",
+                          "// Armazena o horário em uma variável de ambiente",
+                          "pm.environment.set(\"randomStartTime\", randomTime);",
+                          "",
+                          "// Função para gerar uma data aleatória entre duas datas",
+                          "function randomDate(start, end) {",
+                          "    const date = new Date(start.getTime() + Math.random() * (end.getTime() - start.getTime()));",
+                          "    const day = date.getDate().toString().padStart(2, '0'); // Formata o dia com dois dígitos",
+                          "    const month = (date.getMonth() + 1).toString().padStart(2, '0'); // Formata o mês com dois dígitos",
+                          "    const year = date.getFullYear(); // Obtém o ano com quatro dígitos",
+                          "    return `${day}/${month}/${year}`; // Retorna a data formatada",
+                          "}",
+                          "",
+                          "// Define as datas de início e fim do intervalo",
+                          "const startDate = new Date('2024-01-01');",
+                          "const endDate = new Date('2024-12-31');",
+                          "",
+                          "// Gera uma data aleatória dentro do intervalo definido",
+                          "const generatedDate = randomDate(startDate, endDate);",
+                          "",
+                          "// Armazena a data gerada em uma variável de ambiente chamada `randomDate`",
+                          "pm.environment.set(\"randomDate\", generatedDate);",
+                          ""
+                        ]
                       }
                     }
                   ],
@@ -8920,6 +8916,10 @@
                       {
                         "key": "X-Mock-Auth-Scenario",
                         "value": "SUCCESS_VALIDATE_TOKEN_ADMIN"
+                      },
+                      {
+                        "key": "x-mock-mapbox-scenario",
+                        "value": "MAPBOX_GEOCODING_ERROR"
                       }
                     ],
                     "body": {
@@ -9063,44 +9063,40 @@
                     {
                       "listen": "test",
                       "script": {
-                        "exec": [
-                          "pm.test(\"Status code deve ser 201\", function () {\r",
-                          "    pm.response.to.have.status(201);\r",
-                          "});\r",
-                          "\r",
-                          "pm.test(\"Resposta deve conter o campo 'eventId'\", function () {\r",
-                          "    pm.expect(pm.response.json().eventId).to.not.be.null;\r",
-                          "});\r",
-                          "\r",
-                          "pm.test(\"Deve validar a propriedade 'eventAccessibilityLevel'\", function () {\r",
-                          "    const response = pm.response.json();\r",
-                          "    const expectEventAccessibilityLevel = \"NAO_INFORMADA\"\r",
-                          "\r",
-                          "    pm.expect(response.eventAccessibilityLevel).to.equal(expectEventAccessibilityLevel);\r",
-                          "});\r",
-                          ""
-                        ],
                         "type": "text/javascript",
-                        "packages": {},
-                        "requests": {}
+                        "exec": [
+                          "pm.test(\"Status code deve ser 201\", function () {",
+                          "    pm.response.to.have.status(201);",
+                          "});",
+                          "",
+                          "pm.test(\"Resposta deve conter o campo 'eventId'\", function () {",
+                          "    pm.expect(pm.response.json().eventId).to.not.be.null;",
+                          "});",
+                          "",
+                          "pm.test(\"Deve validar a propriedade 'eventAccessibilityLevel'\", function () {",
+                          "    const response = pm.response.json();",
+                          "    const expectEventAccessibilityLevel = \"NAO_INFORMADA\"",
+                          "",
+                          "    pm.expect(response.eventAccessibilityLevel).to.equal(expectEventAccessibilityLevel);",
+                          "});",
+                          ""
+                        ]
                       }
                     },
                     {
                       "listen": "prerequest",
                       "script": {
-                        "exec": [
-                          "// Obtém o timestamp atual (milissegundos desde 1970)\r",
-                          "let startTimestamp = new Date().getTime() + 172800000; // 2 dias no futuro\r",
-                          "let endTimestamp = startTimestamp + 14400000; // 4 horas depois\r",
-                          "\r",
-                          "// Converte para formato ISO\r",
-                          "pm.environment.set(\"startDateTime\", new Date(startTimestamp).toISOString());\r",
-                          "pm.environment.set(\"endDateTime\", new Date(endTimestamp).toISOString());\r",
-                          ""
-                        ],
                         "type": "text/javascript",
-                        "packages": {},
-                        "requests": {}
+                        "exec": [
+                          "// Obtém o timestamp atual (milissegundos desde 1970)",
+                          "let startTimestamp = new Date().getTime() + 172800000; // 2 dias no futuro",
+                          "let endTimestamp = startTimestamp + 14400000; // 4 horas depois",
+                          "",
+                          "// Converte para formato ISO",
+                          "pm.environment.set(\"startDateTime\", new Date(startTimestamp).toISOString());",
+                          "pm.environment.set(\"endDateTime\", new Date(endTimestamp).toISOString());",
+                          ""
+                        ]
                       }
                     }
                   ],
@@ -9120,6 +9116,10 @@
                       {
                         "key": "X-Mock-Auth-Scenario",
                         "value": "SUCCESS_VALIDATE_TOKEN_ADMIN"
+                      },
+                      {
+                        "key": "x-mock-mapbox-scenario",
+                        "value": "MAPBOX_GEOCODING_ERROR"
                       }
                     ],
                     "body": {
@@ -9149,37 +9149,33 @@
                     {
                       "listen": "test",
                       "script": {
-                        "exec": [
-                          "pm.test(\"Status code deve ser 201\", function () {\r",
-                          "    pm.response.to.have.status(201);\r",
-                          "});\r",
-                          "\r",
-                          "pm.test(\"Resposta deve conter o campo 'eventId'\", function () {\r",
-                          "    pm.expect(pm.response.json().eventId).to.not.be.null;\r",
-                          "});\r",
-                          ""
-                        ],
                         "type": "text/javascript",
-                        "packages": {},
-                        "requests": {}
+                        "exec": [
+                          "pm.test(\"Status code deve ser 201\", function () {",
+                          "    pm.response.to.have.status(201);",
+                          "});",
+                          "",
+                          "pm.test(\"Resposta deve conter o campo 'eventId'\", function () {",
+                          "    pm.expect(pm.response.json().eventId).to.not.be.null;",
+                          "});",
+                          ""
+                        ]
                       }
                     },
                     {
                       "listen": "prerequest",
                       "script": {
-                        "exec": [
-                          "// Obtém o timestamp atual (milissegundos desde 1970)\r",
-                          "let startTimestamp = new Date().getTime() + 172800000; // 2 dias no futuro\r",
-                          "let endTimestamp = startTimestamp + 14400000; // 4 horas depois\r",
-                          "\r",
-                          "// Converte para formato ISO\r",
-                          "pm.environment.set(\"startDateTime\", new Date(startTimestamp).toISOString());\r",
-                          "pm.environment.set(\"endDateTime\", new Date(endTimestamp).toISOString());\r",
-                          ""
-                        ],
                         "type": "text/javascript",
-                        "packages": {},
-                        "requests": {}
+                        "exec": [
+                          "// Obtém o timestamp atual (milissegundos desde 1970)",
+                          "let startTimestamp = new Date().getTime() + 172800000; // 2 dias no futuro",
+                          "let endTimestamp = startTimestamp + 14400000; // 4 horas depois",
+                          "",
+                          "// Converte para formato ISO",
+                          "pm.environment.set(\"startDateTime\", new Date(startTimestamp).toISOString());",
+                          "pm.environment.set(\"endDateTime\", new Date(endTimestamp).toISOString());",
+                          ""
+                        ]
                       }
                     }
                   ],
@@ -9199,6 +9195,10 @@
                       {
                         "key": "X-Mock-Auth-Scenario",
                         "value": "SUCCESS_VALIDATE_TOKEN_ADMIN"
+                      },
+                      {
+                        "key": "x-mock-mapbox-scenario",
+                        "value": "MAPBOX_GEOCODING_ERROR"
                       }
                     ],
                     "body": {
@@ -10119,44 +10119,40 @@
                     {
                       "listen": "test",
                       "script": {
-                        "exec": [
-                          "pm.test(\"Status code deve ser 201\", function () {\r",
-                          "    pm.response.to.have.status(201);\r",
-                          "});\r",
-                          "\r",
-                          "pm.test(\"Resposta deve conter o campo 'eventId'\", function () {\r",
-                          "    pm.expect(pm.response.json().eventId).to.not.be.null;\r",
-                          "});\r",
-                          ""
-                        ],
                         "type": "text/javascript",
-                        "packages": {},
-                        "requests": {}
+                        "exec": [
+                          "pm.test(\"Status code deve ser 201\", function () {",
+                          "    pm.response.to.have.status(201);",
+                          "});",
+                          "",
+                          "pm.test(\"Resposta deve conter o campo 'eventId'\", function () {",
+                          "    pm.expect(pm.response.json().eventId).to.not.be.null;",
+                          "});",
+                          ""
+                        ]
                       }
                     },
                     {
                       "listen": "prerequest",
                       "script": {
-                        "exec": [
-                          "// Gera uma hora aleatória entre 0 e 23\r",
-                          "const hour = Math.floor(Math.random() * 24);\r",
-                          "\r",
-                          "// Gera um minuto aleatório entre 0 e 59\r",
-                          "const minute = Math.floor(Math.random() * 60);\r",
-                          "\r",
-                          "// Formata a hora e o minuto para garantir que sempre tenham dois dígitos\r",
-                          "const formattedHour = hour.toString().padStart(2, '0');\r",
-                          "const formattedMinute = minute.toString().padStart(2, '0');\r",
-                          "\r",
-                          "// Combina hora e minuto em um horário\r",
-                          "const randomTime = `${formattedHour}:${formattedMinute}`;\r",
-                          "\r",
-                          "// Armazena o horário em uma variável de ambiente\r",
-                          "pm.environment.set(\"randomStartTime\", randomTime);"
-                        ],
                         "type": "text/javascript",
-                        "packages": {},
-                        "requests": {}
+                        "exec": [
+                          "// Gera uma hora aleatória entre 0 e 23",
+                          "const hour = Math.floor(Math.random() * 24);",
+                          "",
+                          "// Gera um minuto aleatório entre 0 e 59",
+                          "const minute = Math.floor(Math.random() * 60);",
+                          "",
+                          "// Formata a hora e o minuto para garantir que sempre tenham dois dígitos",
+                          "const formattedHour = hour.toString().padStart(2, '0');",
+                          "const formattedMinute = minute.toString().padStart(2, '0');",
+                          "",
+                          "// Combina hora e minuto em um horário",
+                          "const randomTime = `${formattedHour}:${formattedMinute}`;",
+                          "",
+                          "// Armazena o horário em uma variável de ambiente",
+                          "pm.environment.set(\"randomStartTime\", randomTime);"
+                        ]
                       }
                     }
                   ],
@@ -10176,6 +10172,10 @@
                       {
                         "key": "X-Mock-Auth-Scenario",
                         "value": "SUCCESS_VALIDATE_TOKEN_ADMIN"
+                      },
+                      {
+                        "key": "x-mock-mapbox-scenario",
+                        "value": "MAPBOX_GEOCODING_ERROR"
                       }
                     ],
                     "body": {
